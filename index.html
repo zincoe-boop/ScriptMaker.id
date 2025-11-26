@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReelsScript Generator (ID)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        .container {
+            max-width: 900px;
+        }
+        .input-card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .btn-primary {
+            background-color: #0d9488;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #0f766e;
+        }
+        .tab-button.active {
+            background-color: #0d9488;
+            color: white;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+        }
+        .copy-button {
+            background-color: #6366f1;
+            transition: background-color 0.2s;
+        }
+        .copy-button:hover {
+            background-color: #4f46e5;
+        }
+        textarea, input[type="text"], select {
+            border-color: #d1d5db;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="container mx-auto">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-800">✨ ReelsScript Generator 🇮🇩</h1>
+            <p class="text-gray-500 mt-2">Buat script konten siap pakai, sesuaikan gaya, dan langsung *copy-paste*!</p>
+        </header>
+
+        <!-- Main Card -->
+        <div class="input-card p-6 md:p-8 mb-10">
+            <!-- Tab/Mode Selection -->
+            <div class="flex space-x-2 mb-6 p-1 bg-gray-100 rounded-lg">
+                <button id="tab-photo" class="tab-button flex-1 py-2 px-4 rounded-lg font-medium text-gray-600 active" onclick="switchMode('photo')">
+                    1. Photo to Script
+                </button>
+                <button id="tab-ide" class="tab-button flex-1 py-2 px-4 rounded-lg font-medium text-gray-600" onclick="switchMode('ide')">
+                    2. Ide to Script
+                </button>
+            </div>
+
+            <!-- Input Form -->
+            <form id="script-form" class="space-y-6">
+                <!-- Mode-specific Inputs -->
+                <div id="photo-inputs">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">Deskripsi Produk (Simulasi Foto)</h3>
+                    <div>
+                        <label for="product_desc" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Produk Lengkap (Warna, Bahan, Fungsi, dll.):</label>
+                        <textarea id="product_desc" rows="3" class="w-full p-3 border rounded-lg focus:ring-teal-500 focus:border-teal-500" placeholder="Contoh: Kopi instan premium rasa vanila, kemasan sachet warna hitam, low sugar, 100% Arabica."></textarea>
+                    </div>
+                    <div>
+                        <label for="product_benefit" class="block text-sm font-medium text-gray-700 mb-1">Masalah yang Diatasi / Benefit Utama:</label>
+                        <input type="text" id="product_benefit" class="w-full p-3 border rounded-lg focus:ring-teal-500 focus:border-teal-500" placeholder="Contoh: Kopi enak tanpa bikin deg-degan, cocok untuk diet.">
+                    </div>
+                </div>
+
+                <div id="ide-inputs" class="hidden">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4 border-b pb-2">Detail Ide Konten</h3>
+                    <div>
+                        <label for="content_topic" class="block text-sm font-medium text-gray-700 mb-1">Topik Utama Konten:</label>
+                        <input type="text" id="content_topic" class="w-full p-3 border rounded-lg focus:ring-teal-500 focus:border-teal-500" placeholder="Contoh: 3 kesalahan saat memilih foundation / Tips cepat styling rambut keriting.">
+                    </div>
+                    <div>
+                        <label for="main_points" class="block text-sm font-medium text-gray-700 mb-1">Poin-Poin Penting (Gunakan koma sebagai pemisah):</label>
+                        <textarea id="main_points" rows="3" class="w-full p-3 border rounded-lg focus:ring-teal-500 focus:border-teal-500" placeholder="Contoh: Cek di cahaya alami, Swatch di garis rahang, Jangan judge warna dari botol."></textarea>
+                    </div>
+                </div>
+
+                <!-- Common Inputs -->
+                <div>
+                    <label for="script_style" class="block text-sm font-medium text-gray-700 mb-1">3. Pilih Style / Gaya Bahasa:</label>
+                    <select id="script_style" class="w-full p-3 border rounded-lg focus:ring-teal-500 focus:border-teal-500">
+                        <option value="Casual">Casual (Santai, seperti teman ngobrol)</option>
+                        <option value="Gen Z">Gen Z (Gaul, hype, cepat, pakai slang)</option>
+                        <option value="Edukasi">Edukasi (Informatif, runut, seperti expert)</option>
+                        <option value="Review">Review (Jujur, fokus kelebihan & kekurangan)</option>
+                        <option value="Formal">Formal (Baku, terstruktur, profesional)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="call_to_action" class="block text-sm font-medium text-gray-700 mb-1">Call to Action (CTA) / Ajakan di Akhir:</label>
+                    <input type="text" id="call_to_action" class="w-full p-3 border rounded-lg focus:ring-teal-500 focus:border-teal-500" placeholder="Contoh: Beli sekarang di link bio / Tag 3 temanmu.">
+                </div>
+
+                <button type="submit" id="generate-button" class="btn-primary w-full text-white font-semibold py-3 rounded-lg flex items-center justify-center">
+                    <span id="button-text">🚀 Buat Script Konten Sekarang</span>
+                    <svg id="loading-spinner" class="animate-spin h-5 w-5 text-white ml-3 hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Section -->
+        <div id="result-section" class="hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">4. Script Siap Copy-Paste!</h2>
+            
+            <!-- Output Card -->
+            <div class="input-card p-6 md:p-8 relative">
+                <div id="script-output" class="whitespace-pre-wrap text-gray-700 mb-4"></div>
+                <div id="error-message" class="text-red-600 font-medium hidden"></div>
+
+                <button id="copy-btn" class="copy-button text-white font-semibold py-2 px-4 rounded-lg absolute top-4 right-4 flex items-center space-x-2" onclick="copyToClipboard('script-output')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M7 9a2 2 0 012-2h6a2 2 0 012 2v6a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" />
+                        <path d="M5 3a2 2 0 00-2 2v6a2 2 0 002 2V5h4V3H5z" />
+                    </svg>
+                    <span>Copy All</span>
+                </button>
+            </div>
+            
+            <!-- Status Message (for copy/error) -->
+            <p id="status-message" class="mt-4 text-sm font-medium text-teal-600 hidden"></p>
+        </div>
+
+    </div>
+
+    <script>
+        // API Configuration
+        const MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent`;
+        const API_KEY = ""; // Canvas will provide this if empty
+
+        // DOM Elements
+        const form = document.getElementById('script-form');
+        const photoInputs = document.getElementById('photo-inputs');
+        const ideInputs = document.getElementById('ide-inputs');
+        const tabPhoto = document.getElementById('tab-photo');
+        const tabIde = document.getElementById('tab-ide');
+        const generateButton = document.getElementById('generate-button');
+        const buttonText = document.getElementById('button-text');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const resultSection = document.getElementById('result-section');
+        const scriptOutput = document.getElementById('script-output');
+        const errorMessage = document.getElementById('error-message');
+        const statusMessage = document.getElementById('status-message');
+
+        let currentMode = 'photo'; // Default mode
+
+        // --- Utility Functions ---
+
+        /**
+         * Switches the application mode between 'photo' and 'ide'.
+         * @param {string} mode - 'photo' or 'ide'.
+         */
+        function switchMode(mode) {
+            currentMode = mode;
+            if (mode === 'photo') {
+                photoInputs.classList.remove('hidden');
+                ideInputs.classList.add('hidden');
+                tabPhoto.classList.add('active');
+                tabIde.classList.remove('active');
+            } else {
+                photoInputs.classList.add('hidden');
+                ideInputs.classList.remove('hidden');
+                tabPhoto.classList.remove('active');
+                tabIde.classList.add('active');
+            }
+        }
+
+        /**
+         * Converts the final script object into a clean, copyable string format.
+         * @param {object} script - The structured script object from the model.
+         * @returns {string} - Formatted output string.
+         */
+        function formatScript(script) {
+            let output = '';
+            
+            // Check if all primary keys exist
+            if (script.HOOK && script.BODY && script.VISUALS && script.CTA && script.CAPTION_DRAFT && script.HASHTAGS) {
+                // Formatting the Script Body
+                output += "🎥 SCRIPT LENGKAP\n\n";
+                output += "--- REELS SCRIPT ---\n\n";
+                output += `⏰ HOOK (3 Detik Awal):\n${script.HOOK}\n\n`;
+                output += `📝 ISI/MAIN POINT:\n${script.BODY}\n\n`;
+                output += `👁️ B-ROLL / VISUAL:\n${script.VISUALS}\n\n`;
+                output += `📣 CALL TO ACTION (CTA):\n${script.CTA}\n\n`;
+                output += "--------------------\n\n";
+
+                // Formatting the Caption and Hashtags
+                output += "📝 DRAFT CAPTION (Siap Copy-Paste ke Instagram):\n\n";
+                output += `${script.CAPTION_DRAFT}\n\n`;
+                output += `🏷️ HASHTAGS:\n${script.HASHTAGS.join(' ')}\n`;
+                
+            } else {
+                // If the model didn't return perfect JSON, return the raw text (fallback)
+                output += "🚨 ERROR: Format skrip tidak sempurna. Berikut hasil mentah dari AI:\n\n";
+                output += JSON.stringify(script, null, 2);
+            }
+            return output;
+        }
+
+        /**
+         * Handles the API call with exponential backoff for retries.
+         * @param {object} payload - The request body payload.
+         * @param {number} maxRetries - Maximum number of retries.
+         * @param {number} delay - Initial delay in milliseconds.
+         */
+        async function fetchWithRetry(payload, maxRetries = 3, delay = 1000) {
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(`${API_URL}?key=${API_KEY}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errorBody = await response.json();
+                        throw new Error(`API Error: ${response.status} - ${errorBody.error?.message || 'Unknown error'}`);
+                    }
+
+                    return await response.json();
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw error;
+                    }
+                    // Wait with exponential backoff
+                    await new Promise(resolve => setTimeout(resolve, delay * Math.pow(2, i)));
+                }
+            }
+        }
+
+        // --- Core Logic ---
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Clear previous results and errors
+            scriptOutput.textContent = '';
+            errorMessage.textContent = '';
+            errorMessage.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            statusMessage.classList.add('hidden');
+
+            // Collect common inputs
+            const style = document.getElementById('script_style').value;
+            const cta = document.getElementById('call_to_action').value;
+            
+            // Validation
+            if (!style || !cta) {
+                errorMessage.textContent = 'Harap isi semua kolom wajib.';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            // Construct the User Prompt based on Mode
+            let userQuery = '';
+            
+            if (currentMode === 'photo') {
+                const productDesc = document.getElementById('product_desc').value;
+                const productBenefit = document.getElementById('product_benefit').value;
+
+                if (!productDesc || !productBenefit) {
+                    errorMessage.textContent = 'Harap isi Deskripsi Produk dan Benefit Utama.';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                userQuery = `Buatkan script konten Reels TikTok dengan format JSON yang terstruktur dan siap pakai. 
+                Produk yang akan dipromosikan: ${productDesc}. 
+                Produk ini menyelesaikan masalah/memberikan benefit: ${productBenefit}. 
+                Gaya Bahasa/Style Konten: ${style}. 
+                Call to Action (CTA) di akhir: ${cta}.`;
+
+            } else if (currentMode === 'ide') {
+                const topic = document.getElementById('content_topic').value;
+                const points = document.getElementById('main_points').value;
+
+                if (!topic || !points) {
+                    errorMessage.textContent = 'Harap isi Topik Utama dan Poin-Poin Penting.';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                userQuery = `Buatkan script konten Reels TikTok dengan format JSON yang terstruktur dan siap pakai. 
+                Topik utama konten: ${topic}. 
+                Poin-Poin Kunci yang harus dibahas (dipisahkan koma): ${points}.
+                Gaya Bahasa/Style Konten: ${style}. 
+                Call to Action (CTA) di akhir: ${cta}.`;
+            }
+
+            // System Instruction to enforce structure and persona
+            const systemPrompt = `Anda adalah seorang ahli strategi konten media sosial (Reels/TikTok) yang profesional dan kreatif. Tugas Anda adalah membuat skrip konten yang menarik, singkat, dan berpotensi viral. 
+            Anda harus merespons HANYA dengan objek JSON yang sangat terstruktur, mematuhi skema yang diberikan.
+            Pastikan konten dalam bahasa Indonesia yang sesuai dengan 'Gaya Bahasa/Style Konten' yang diminta.
+            Isi CAPTION_DRAFT harus menarik dan menyertakan CTA yang diminta.`;
+
+            // JSON Schema for structured output (Mandatory for easy copy-paste)
+            const responseSchema = {
+                type: "OBJECT",
+                properties: {
+                    "HOOK": { "type": "STRING", "description": "Teks narasi atau teks di layar untuk 3 detik pertama (menarik perhatian)." },
+                    "BODY": { "type": "STRING", "description": "Narasi utama konten, berisi penjelasan atau poin-poin kunci." },
+                    "VISUALS": { "type": "STRING", "description": "Petunjuk visual singkat (B-Roll) yang harus ditampilkan di layar." },
+                    "CTA": { "type": "STRING", "description": "Kalimat ajakan bertindak yang diletakkan di akhir video." },
+                    "CAPTION_DRAFT": { "type": "STRING", "description": "Draf tulisan untuk caption Instagram/TikTok (maximal 3 baris)." },
+                    "HASHTAGS": { "type": "ARRAY", "items": { "type": "STRING" }, "description": "5-7 hashtag yang relevan dan populer." }
+                },
+                required: ["HOOK", "BODY", "VISUALS", "CTA", "CAPTION_DRAFT", "HASHTAGS"]
+            };
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: responseSchema
+                }
+            };
+
+            // Start loading state
+            generateButton.disabled = true;
+            buttonText.textContent = 'Membuat Script...';
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                const result = await fetchWithRetry(payload);
+                
+                const candidate = result.candidates?.[0];
+                const jsonText = candidate?.content?.parts?.[0]?.text;
+
+                if (!jsonText) {
+                    throw new Error("Respons AI kosong atau tidak terstruktur.");
+                }
+
+                // Clean the JSON text (sometimes models wrap JSON in markdown ticks)
+                const cleanJsonText = jsonText.replace(/```json\n|```/g, '').trim();
+                const scriptData = JSON.parse(cleanJsonText);
+
+                // Format and display the result
+                scriptOutput.textContent = formatScript(scriptData);
+                resultSection.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Kesalahan dalam pembuatan script:", error);
+                errorMessage.textContent = `Gagal membuat script. Pastikan input Anda jelas dan koneksi internet stabil. Error: ${error.message}`;
+                errorMessage.classList.remove('hidden');
+                resultSection.classList.remove('hidden');
+                scriptOutput.textContent = '';
+            } finally {
+                // End loading state
+                generateButton.disabled = false;
+                buttonText.textContent = '🚀 Buat Script Konten Sekarang';
+                loadingSpinner.classList.add('hidden');
+            }
+        });
+
+        /**
+         * Copies the content of an element to the clipboard and shows a status message.
+         * @param {string} elementId - ID of the element whose text to copy.
+         */
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const textToCopy = element.textContent;
+
+            // Use execCommand for broader compatibility in sandboxed environments
+            const textArea = document.createElement("textarea");
+            textArea.value = textToCopy;
+            document.body.appendChild(textArea);
+            textArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    statusMessage.textContent = '✅ Berhasil disalin ke clipboard!';
+                    statusMessage.classList.remove('hidden', 'text-red-600');
+                    statusMessage.classList.add('text-teal-600');
+                } else {
+                    statusMessage.textContent = '❌ Gagal menyalin. Silakan salin manual.';
+                    statusMessage.classList.remove('hidden', 'text-teal-600');
+                    statusMessage.classList.add('text-red-600');
+                }
+            } catch (err) {
+                statusMessage.textContent = '❌ Gagal menyalin. Silakan salin manual.';
+                statusMessage.classList.remove('hidden', 'text-teal-600');
+                statusMessage.classList.add('text-red-600');
+            } finally {
+                document.body.removeChild(textArea);
+                setTimeout(() => statusMessage.classList.add('hidden'), 3000);
+            }
+        }
+
+        // Initialize default mode
+        switchMode('photo');
+    </script>
+</body>
+</html>
